@@ -39,7 +39,7 @@ Goal: for the requested window keep N workers busy on the written queue, every r
 
 ## Watchdogs (Filip 5 Dec: two MeshStride orchestrator threads, separate ticks, one joined srv view)
 - FW thread efb0e644: T3 scheduled task "TICK" every 10 min, queue audit/supervisor/state/tasks.tsv, supervisor.sh (systemd unit meshstride-supervisor) writes its tick.txt/actions.
-- ALGOS thread ec17dc72: T3 scheduled task "ALGOS TICK 15 min", queue /home/filip/workspaces/scratch/algos-1205/state/tasks.tsv.
+- ALGOS thread ec17dc72 (full id ec17dc72-3611-4cf1-bb07-ec948c47f4a1; idle = mode auto): T3 scheduled task "ALGOS TICK 15 min", queue /home/filip/workspaces/scratch/algos-1205/state/tasks.tsv.
 - Joined: the FW supervisor's srv-watch.sh (every 2 min) reads every thread's state/srv-workers.txt and writes <state>/actions-srv.txt (SRV-DONE/SRV-DIED/SRV-HUNG) + srv-status.txt. The srv load ceiling (load1 > 32 = stop adding) is SHARED by both threads. Delete a worker's srv-workers.txt line once handled.
 - Spawn on srv with audit/supervisor/srv-spawn.sh and SUP_STATE=<your state dir> (logs to your srv-workers.txt). Rungs 1 (codex-huld/codex-malek, gpt-5.6-luna, CLI + auth on srv at /home/filip/devtools/codex-cli + codex-homes) and 5 (Bedrock) run on srv today; cursor/copilot/antigravity need their CLI on srv first.
 - A new campaign/thread = its own state dir + its own scheduled tick bound to its thread + its srv-workers.txt added to srv-watch.sh.
@@ -51,5 +51,5 @@ Goal: for the requested window keep N workers busy on the written queue, every r
 
 ## MeshStride thread roles (Filip 5 Dec 13:4x)
 - FW thread (efb0e644): firmware, bench, app, Zero, phone, recordings. PRIMARY contact for Filip during walks: confirms each upload landed (OneDrive MESHSTRIDE-DATASETS per DATASET FOLDER RULE), moves/fixes misplaced folders, repairs data hit by a bug (never fills gaps), then tells ALGOS which sessions landed and where. Implements radar/ranging profiles that ALGOS specifies, tests them on the bench, and writes the "how to use / what to collect" guide before Filip collects.
-- ALGOS thread (ec17dc72): filip-slop-algos, pdr-live algo code, results, pics. Filip talks to it only about results. In every reply it updates Filip on the 3 demo champions (all-aboard / uwb-only / inserts-only) and says which data it needs next; firmware needs go to the FW thread as a spec (what to measure, rate, profile), never fixed by ALGOS.
+- ALGOS thread (ec17dc72 (full id ec17dc72-3611-4cf1-bb07-ec948c47f4a1; idle = mode auto)): filip-slop-algos, pdr-live algo code, results, pics. Filip talks to it only about results. In every reply it updates Filip on the 3 demo champions (all-aboard / uwb-only / inserts-only) and says which data it needs next; firmware needs go to the FW thread as a spec (what to measure, rate, profile), never fixed by ALGOS.
 - Loop: ALGOS spec -> FW implements + bench-proves + guide -> FW tells Filip what to record -> Filip walks with FW -> FW confirms upload -> ALGOS scores.
