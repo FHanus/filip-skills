@@ -43,7 +43,7 @@ Goal: for the requested window keep N workers busy on the written queue, every r
 - Joined: the FW supervisor's srv-watch.sh (every 2 min) reads every thread's state/srv-workers.txt and writes <state>/actions-srv.txt (SRV-DONE/SRV-DIED/SRV-HUNG) + srv-status.txt. The srv load ceiling (load1 > 32 = stop adding) is SHARED by both threads. Delete a worker's srv-workers.txt line once handled.
 - Spawn on srv with audit/supervisor/srv-spawn.sh and SUP_STATE=<your state dir> (logs to your srv-workers.txt). Rungs 1 (codex-huld/codex-malek, gpt-5.6-luna, CLI + auth on srv at /home/filip/devtools/codex-cli + codex-homes) and 5 (Bedrock) run on srv today; cursor/copilot/antigravity need their CLI on srv first.
 - A new campaign/thread = its own state dir + its own scheduled tick bound to its thread + its srv-workers.txt added to srv-watch.sh.
-- The two threads message each other with t3_thread_send mode "steer", NEVER queue (a queued message waits hours behind a busy thread; Filip 5 Dec 14:1x), on every row that touches the other's lane and with a queue diff every ~30 min.
+- The two threads message each other with t3_thread_send mode "steer" (mode "auto" when the target has no running turn), NEVER queue (a queued message waits hours behind a busy thread; Filip 5 Dec 14:1x), on every row that touches the other's lane and with a queue diff every ~30 min.
 
 ## Correctness
 - Diffs over 40 lines or more than 2 files, and every claim that reaches Filip: a second-model read-only review row first.
