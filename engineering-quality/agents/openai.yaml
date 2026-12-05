@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering quality"
+  short_description: "Simple, scoped, reviewable code changes"
+  default_prompt: "Use $engineering-quality to make the smallest complete change and verify it proportionally."

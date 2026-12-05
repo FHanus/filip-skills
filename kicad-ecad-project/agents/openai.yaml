@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad ECAD Project"
+  short_description: "KiCad, Mouser and evidence-first ECAD workflow"
+  default_prompt: "Use $kicad-ecad-project to create or review a KiCad project with exact-part sourcing, native QA, visual inspection, and logbook evidence."
