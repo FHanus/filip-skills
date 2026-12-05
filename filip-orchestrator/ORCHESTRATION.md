@@ -53,3 +53,9 @@ Goal: for the requested window keep N workers busy on the written queue, every r
 - FW thread (efb0e644): firmware, bench, app, Zero, phone, recordings. PRIMARY contact for Filip during walks: confirms each upload landed (OneDrive MESHSTRIDE-DATASETS per DATASET FOLDER RULE), moves/fixes misplaced folders, repairs data hit by a bug (never fills gaps), then tells ALGOS which sessions landed and where. Implements radar/ranging profiles that ALGOS specifies, tests them on the bench, and writes the "how to use / what to collect" guide before Filip collects.
 - ALGOS thread (ec17dc72 (full id ec17dc72-3611-4cf1-bb07-ec948c47f4a1; idle = mode auto)): filip-slop-algos, pdr-live algo code, results, pics. Filip talks to it only about results. In every reply it updates Filip on the 3 demo champions (all-aboard / uwb-only / inserts-only) and says which data it needs next; firmware needs go to the FW thread as a spec (what to measure, rate, profile), never fixed by ALGOS.
 - Loop: ALGOS spec -> FW implements + bench-proves + guide -> FW tells Filip what to record -> Filip walks with FW -> FW confirms upload -> ALGOS scores.
+
+## srv workers must be visible in T3 (Filip 5 Dec 15:1x)
+Filip watches the T3 Lineage panel. Headless `srv-spawn.sh` codex runs do not show there. Start every new srv worker like this:
+1. `SRV_PREP_ONLY=1 srv-spawn.sh ...`: it ships the repos as bundles and writes BRIEF.md.
+2. `delegate_task` with target environmentId 6457bb97-6072-4380-9855-11a0fa7c47ec, projectId 50a60679-119c-4139-8c46-3dcd17d8b0d0, providerInstanceId codex-huld or codex-malek, model gpt-5.6-luna. Task: "cd <srv dir>, read SKILL + meshstride-fw.md, BRIEF.md, write RESULT.md", plus the DO NOT list.
+Track it with the taskId, not srv-workers.txt.
