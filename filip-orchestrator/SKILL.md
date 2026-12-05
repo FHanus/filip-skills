@@ -15,6 +15,7 @@ A campaign = one folder /home/filip/workspaces/<project>/scratch/<campaign>/ (or
 5. Where work runs (Filip, hard rule): filip-hp-huld and DESKTOP-1UPGJI4 run orchestrator chats only, never a worker or heavy process. CPU/RAM work runs on the Malnus server srv, GPU work on Huld_Cluster (compute). Builds, tests, renders, sims, python via `/home/filip/devtools/bin/rb` from inside the repo. On filip-hp: grep, git, edits only. Outputs back: `--sync-back` or `RB_EXCLUDE=results/`.
 6. Disk: /home/filip/devtools/autoclean/disk-rule.md. `df -h /` before >1 GB writes, stop under 30 GB, zstd big output, delete your scratch at the end, last return line `disk: X -> Y`.
 7. Never: `pkill -f` (kill recorded PIDs only); write outside /home/filip/workspaces/<project>/ and /home/filip/devtools/; read ~/.claude/projects/*.jsonl; ask Filip technical questions (decide, or tech-court).
+9. Skills (Filip 5 Dec), where relevant and cheap: engineering-quality while working, ponytail-audit on your own diff before handing it back, cavecrew-terse return, unslop on any text Filip reads.
 8. Rows in batches of 5; continue to 60 % context; every row ends with evidence or handed back with a reason.
 
 ## Domain files (same folder, open only the one you need)
