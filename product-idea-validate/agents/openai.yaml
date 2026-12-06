@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product idea validate"
+  short_description: "Find or kill ideas against Reddit"
+  default_prompt: "Use $product-idea-validate with this MeshStride folder as context and find simpler problems on Reddit that the same capabilities could solve."

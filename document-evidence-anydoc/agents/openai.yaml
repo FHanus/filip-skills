@@ -1,0 +1,3 @@
+interface:
+  display_name: "Document Evidence + AnyDoc"
+  short_description: "Convert, compare, and visually QA documents"

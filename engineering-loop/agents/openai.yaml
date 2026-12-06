@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering loop"
+  short_description: "Build, review, and simplify code in one loop"
+  default_prompt: "Use $engineering-loop to build, review, or simplify code through one evidence-backed verification loop."

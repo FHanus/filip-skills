@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workspace Knowledge Router"
+  short_description: "Evidence-first routing for code, docs, history, and hardware"
+  default_prompt: "Use $workspace-knowledge-router to classify evidence, route the smallest sufficient layer, and verify the result."

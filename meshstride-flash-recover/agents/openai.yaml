@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeshStride Flash Recovery"
+  short_description: "Safe PDR SWD flash and net-core recovery"
+  default_prompt: "Use $meshstride-flash-recover for PDR SWD flashing, net-core recovery, and RTT verification."

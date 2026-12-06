@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeshStride Logbook"
+  short_description: "Log engineering evidence safely"
+  default_prompt: "Log MeshStride hardware or firmware work with canonical docs and Graphify."
